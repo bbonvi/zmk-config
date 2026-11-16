@@ -215,6 +215,20 @@
             label = "CTRLTAB";
         };
 
+        pc_mode: pc_mode {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&to 1 &out OUT_USB>;
+            label = "PC_MODE";
+        };
+
+        mac_mode: mac_mode {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&to 0 &out OUT_BLE>;
+            label = "MAC_MODE";
+        };
+
         pc_env: next_env {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -353,18 +367,18 @@
             compatible = "zmk,behavior-tap-dance";
             label = "MAC_ENV_BHV";
             #binding-cells = <0>;
-            bindings = <&to 0>, <&mac_env>;
+            bindings = <&mac_mode>, <&mac_env>;
 
-            tapping-term-ms = <250>;
+            tapping-term-ms = <500>;
         };
 
         pc_env_bhv: pc_env_bhv {
             compatible = "zmk,behavior-tap-dance";
             label = "PC_ENV_BHV";
             #binding-cells = <0>;
-            bindings = <&to 1>, <&pc_env>;
+            bindings = <&pc_mode>, <&pc_env>;
 
-            tapping-term-ms = <250>;
+            tapping-term-ms = <500>;
         };
 
         layout_back_and_to: layout_back_and_to {
